@@ -1,0 +1,65 @@
+<?php
+
+require_once __DIR__ . '/includes/session.php';
+
+// Only authenticated users can enter.
+requireLogin();
+
+$full_name = htmlspecialchars(
+    $_SESSION['full_name'],
+    ENT_QUOTES,
+    'UTF-8'
+);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | What to Wear?</title>
+
+    <link rel="stylesheet"
+          href="assets/css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <header class="dashboard-header">
+        <h1>What to Wear?</h1>
+
+        <form action="auth/logout.php" method="POST">
+            <button type="submit"
+                    class="logout-btn">
+                Log Out
+            </button>
+        </form>
+    </header>
+
+    <main class="dashboard-content">
+
+        <h2>Welcome, <?= $full_name ?>!</h2>
+
+        <p>
+            Your personal digital wardrobe
+            starts here.
+        </p>
+
+        <div class="dashboard-card">
+            <h3>My Wardrobe</h3>
+            <p>
+                Your clothing collection
+                will appear here soon.
+            </p>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

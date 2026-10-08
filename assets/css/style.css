@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Official What to Wear colour palette */
+    --primary: #64313E;
+    --secondary: #C1DBE8;
+    --tertiary: #2B2D42;
+    --neutral: #F7F8F9;
+
+    /* Supporting colours */
+    --white: #FFFFFF;
+    --text: #2B2D42;
+    --text-muted: #73717A;
+    --border: #E6E3E6;
+    --error: #B42318;
+
+    /* Design tokens */
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    background: var(--neutral);
+    color: var(--text);
+}
+
+/* Authentication layout */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 42px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 12px 36px rgba(43, 45, 66, 0.06);
+}
+
+.auth-card h1 {
+    color: var(--primary);
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 14px;
+}
+
+.auth-card h2 {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.auth-card > p {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Form elements */
+
+form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 28px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    outline: 2px solid var(--secondary);
+    outline-offset: 1px;
+    border-color: var(--primary);
+}
+
+/* Buttons */
+
+button {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--primary);
+    color: var(--white);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #4D2530;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+/* Links and feedback */
+
+.auth-link {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.auth-link a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+.error-box {
+    background: #FFF0F0;
+    color: var(--error);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 13px;
+}
+
+.error-box p {
+    margin: 5px 0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 26px;
+    }
+}
+
+
+/* Success messages */
+
+.success-box {
+    background: #E8F3F8;
+    color: var(--tertiary);
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* Dashboard */
+
+.dashboard-container {
+    min-height: 100vh;
+    background: var(--neutral);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 6%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-header h1 {
+    color: var(--primary);
+    font-size: 22px;
+    margin: 0;
+}
+
+.dashboard-header form {
+    margin: 0;
+}
+
+.logout-btn {
+    width: auto;
+    padding: 10px 20px;
+    background: var(--tertiary);
+}
+
+.logout-btn:hover {
+    background: var(--primary);
+}
+
+.dashboard-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+.dashboard-content h2 {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.dashboard-content > p {
+    color: var(--text-muted);
+}
+
+.dashboard-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-top: 30px;
+    max-width: 420px;
+}
+
+.dashboard-card h3 {
+    color: var(--tertiary);
+    margin-top: 0;
+}
+
+.dashboard-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .dashboard-header {
+        padding: 16px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 18px;
+    }
+
+    .dashboard-content {
+        padding: 30px 18px;
+    }
+}
