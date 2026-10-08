@@ -1,0 +1,27 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+config/local.php
+
+# User-uploaded images
+/uploads/*
+!/uploads/.gitkeep
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Database exports and backups
+*.sql
+*.bak
+*.zip
