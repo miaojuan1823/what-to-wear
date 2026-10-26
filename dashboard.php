@@ -51,10 +51,16 @@ $full_name = htmlspecialchars(
 
         <div class="dashboard-card">
             <h3>My Wardrobe</h3>
+
             <p>
-                Your clothing collection
-                will appear here soon.
+                Organize your clothing collection
+                and manage your digital wardrobe.
             </p>
+
+            <a href="wardrobe/add.php"
+            class="back-link">
+                + Add Clothing
+            </a>
         </div>
 
     </main>
