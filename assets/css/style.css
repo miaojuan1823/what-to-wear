@@ -1235,3 +1235,62 @@ button:focus-visible {
     }
 
 }
+
+
+/* ===================================
+   OUTFIT CARD ACTION BUTTONS
+=================================== */
+
+.outfit-card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.edit-outfit-btn,
+.delete-outfit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-outfit-btn {
+    flex: 1;
+    color: var(--tertiary);
+    background: var(--secondary);
+}
+
+.edit-outfit-btn:hover {
+    background: #A9D0E1;
+}
+
+.delete-outfit-form {
+    flex: 1;
+    margin: 0;
+}
+
+.delete-outfit-btn {
+    color: #B42318;
+    background: #FFF0F0;
+    border: 1px solid #F3D0D0;
+}
+
+.delete-outfit-btn:hover {
+    background: #FFE0E0;
+}
+
+@media (max-width: 380px) {
+    .outfit-card-actions {
+        flex-direction: column;
+    }
+}

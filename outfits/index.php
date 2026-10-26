@@ -5,6 +5,12 @@ requireLogin();
 
 require_once __DIR__ . '/../config/database.php';
 
+// Shared security token for outfit editing and deletion
+if (!isset($_SESSION['outfit_action_token'])) {
+    $_SESSION['outfit_action_token'] =
+        bin2hex(random_bytes(32));
+}
+
 // Function to safely display database values
 function e($value) {
     return htmlspecialchars(
@@ -105,6 +111,20 @@ $created = isset($_GET['created']);
             Outfit created successfully!
         </div>
     <?php endif; ?>
+
+    <?php if (isset($_GET['deleted'])): ?>
+        <div class="success-box">
+            Outfit deleted successfully!
+            Your clothing items are still in My Wardrobe.
+        </div>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['updated'])): ?>
+        <div class="success-box">
+            Outfit updated successfully!
+        </div>
+    <?php endif; ?>
+
 
     <!-- Empty State -->
     <?php if (empty($outfits)): ?>
@@ -234,6 +254,41 @@ $created = isset($_GET['created']);
                         <?php endif; ?>
 
                     </div>
+                    
+                    <div class="outfit-card-actions">
+
+                        <a
+                            href="edit.php?id=<?= $outfit_id ?>"
+                            class="edit-outfit-btn"
+                        >
+                            Edit Outfit
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="delete.php"
+                            class="delete-outfit-form"
+                            onsubmit="return confirm('Delete this outfit? Your clothing items will remain in My Wardrobe.');"
+                        >
+                            <input
+                                type="hidden"
+                                name="outfit_id"
+                                value="<?= $outfit_id ?>"
+                            >
+
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="<?= e($_SESSION['outfit_action_token']) ?>"
+                            >
+
+                            <button type="submit" class="delete-outfit-btn">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+
 
                 </article>
 
