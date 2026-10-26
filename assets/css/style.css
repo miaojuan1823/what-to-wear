@@ -757,3 +757,481 @@ button:focus-visible {
         width: 100%;
     }
 }
+
+
+/* ===================================
+   CREATE OUTFIT PAGE
+=================================== */
+
+.outfit-create-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+}
+
+.outfit-create-header {
+    margin-bottom: 32px;
+}
+
+.outfit-create-header .back-link {
+    margin: 0 0 28px;
+}
+
+.outfit-create-header h1 {
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.outfit-create-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.outfit-create-container > .success-box,
+.outfit-create-container > .error-box {
+    margin-bottom: 24px;
+}
+
+.outfit-create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: 0;
+}
+
+/* White form sections */
+
+.outfit-form-section {
+    padding: 36px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.outfit-form-section h2 {
+    color: var(--tertiary);
+    font-size: 20px;
+    margin: 0 0 24px;
+}
+
+.outfit-form-section .form-group {
+    margin-bottom: 20px;
+}
+
+.outfit-form-section .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.outfit-create-form label:not(.outfit-choice) {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: var(--tertiary);
+}
+
+.outfit-create-form input[type="text"],
+.outfit-create-form select,
+.outfit-create-form textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text);
+    font-family: var(--font-main);
+    font-size: 14px;
+}
+
+.outfit-create-form textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.outfit-create-form input:focus,
+.outfit-create-form select:focus,
+.outfit-create-form textarea:focus {
+    outline: 2px solid var(--secondary);
+    outline-offset: 1px;
+    border-color: var(--primary);
+}
+
+/* Clothing selection heading */
+
+.outfit-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.outfit-section-heading h2 {
+    margin-bottom: 8px;
+}
+
+.outfit-section-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.outfit-wardrobe-link {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Selectable clothing cards */
+
+.outfit-clothing-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(180px, 1fr)
+    );
+    gap: 18px;
+}
+
+.outfit-choice {
+    display: block;
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+}
+
+.outfit-choice-input {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    right: 14px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.outfit-choice-visual {
+    height: 100%;
+    overflow: hidden;
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.outfit-choice-visual img,
+.outfit-no-image {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+    background: var(--neutral);
+}
+
+.outfit-no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.outfit-choice-info {
+    padding: 14px;
+}
+
+.outfit-choice-info h3 {
+    margin: 0 0 7px;
+    color: var(--tertiary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.outfit-choice-info p {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin: 0 0 8px;
+}
+
+.outfit-choice-info span {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+/* Selected clothing state */
+
+.outfit-choice-input:checked
++ .outfit-choice-visual {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(100,49,62,0.12);
+}
+
+.outfit-choice-input:focus-visible
++ .outfit-choice-visual {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+.outfit-choice:hover .outfit-choice-visual {
+    border-color: var(--primary);
+}
+
+/* Save outfit */
+
+.outfit-submit-section {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.save-outfit-btn {
+    width: auto;
+    min-width: 200px;
+    padding: 15px 28px;
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .outfit-create-container {
+        padding: 28px 16px 56px;
+    }
+
+    .outfit-create-header h1 {
+        font-size: 26px;
+    }
+
+    .outfit-form-section {
+        padding: 22px 18px;
+    }
+
+    .outfit-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .outfit-clothing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .outfit-choice-visual img,
+    .outfit-no-image {
+        height: 145px;
+    }
+
+    .outfit-submit-section {
+        display: block;
+    }
+
+    .save-outfit-btn {
+        width: 100%;
+    }
+}
+
+
+/* ===================================
+   MY OUTFITS PAGE
+=================================== */
+
+/* Main Container */
+
+.my-outfits-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+}
+
+/* Page Header */
+
+.my-outfits-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+.my-outfits-header h1 {
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.my-outfits-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.my-outfits-container > .success-box {
+    margin-bottom: 28px;
+}
+
+/* Outfit Grid */
+
+.outfits-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(290px, 1fr)
+    );
+    gap: 28px;
+    margin-bottom: 36px;
+}
+
+/* Outfit Card */
+
+.saved-outfit-card {
+    min-width: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.saved-outfit-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(43,45,66,0.08);
+}
+
+/* Image Collage */
+
+.outfit-image-collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 110px);
+    gap: 3px;
+    padding: 3px;
+    background: var(--neutral);
+}
+
+.outfit-collage-item {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.outfit-collage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.outfit-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 110px;
+    background: var(--secondary);
+    color: var(--tertiary);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Outfit Information */
+
+.saved-outfit-info {
+    padding: 22px;
+}
+
+.saved-outfit-info h3 {
+    color: var(--tertiary);
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 9px;
+}
+
+.outfit-item-count {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0 0 14px;
+}
+
+.outfit-occasion-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: var(--secondary);
+    color: var(--tertiary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Outfit Notes */
+
+.saved-outfit-notes {
+    margin: 16px 0 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.outfit-clothing-names {
+    margin: 14px 0 0;
+    color: var(--tertiary);
+    font-size: 12px;
+    line-height: 1.6;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.outfit-more-items {
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 600;
+    margin: 12px 0 0;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .my-outfits-container {
+        padding: 28px 16px 56px;
+    }
+
+    .my-outfits-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .my-outfits-header h1 {
+        font-size: 26px;
+    }
+
+    .outfits-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .outfit-image-collage {
+        grid-template-rows: repeat(2, 125px);
+    }
+
+}

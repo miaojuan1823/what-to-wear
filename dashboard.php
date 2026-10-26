@@ -62,6 +62,23 @@ $full_name = htmlspecialchars(
                 + Add Clothing
             </a>
         </div>
+        
+        <div class="dashboard-card">
+
+            <h3>My Outfits</h3>
+
+            <p>
+                View your saved outfit combinations
+                or create a new look.
+            </p>
+
+            <a href="outfits/index.php"
+            class="back-link">
+                View My Outfits
+            </a>
+
+</div>
+
 
     </main>
 
