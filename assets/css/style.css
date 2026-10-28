@@ -1294,3 +1294,455 @@ button:focus-visible {
         flex-direction: column;
     }
 }
+
+
+/* ===================================
+   7-DAY OUTFIT PLANNER
+=================================== */
+
+.planner-container {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 52px 24px 80px;
+}
+
+/* Header */
+
+.planner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.planner-header .back-link {
+    margin: 0 0 24px;
+}
+
+.planner-header h1 {
+    color: var(--primary);
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.planner-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.planner-outfits-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 13px 20px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.planner-outfits-link:hover {
+    background: #4D2530;
+}
+
+/* Feedback */
+
+.planner-container > .success-box,
+.planner-container > .error-box {
+    margin-bottom: 22px;
+}
+
+/* Week navigation */
+
+.planner-week-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.planner-week-title {
+    text-align: center;
+}
+
+.planner-week-title h2 {
+    color: var(--tertiary);
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.planner-today-link {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.planner-nav-btn {
+    padding: 10px 14px;
+    background: var(--neutral);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--tertiary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.planner-nav-btn:hover {
+    background: var(--secondary);
+}
+
+/* Seven-day grid */
+
+.planner-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.planner-day-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 350px;
+    padding: 18px 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.planner-day-today {
+    border: 2px solid var(--primary);
+    background: #FFFCFD;
+}
+
+.planner-day-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.planner-day-name {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.planner-day-date {
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.planner-today-badge {
+    align-self: flex-start;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--secondary);
+    color: var(--tertiary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Display the planned outfit */
+
+.planner-current-plan {
+    flex: 1;
+    padding: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.planner-plan-label {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.planner-current-plan h3 {
+    color: var(--tertiary);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+.planner-current-plan p {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.planner-occasion {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--secondary);
+    color: var(--tertiary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Daily form */
+
+.planner-day-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+.planner-day-form label {
+    font-size: 11px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--tertiary);
+}
+
+.planner-day-form select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    margin: 0;
+    padding: 9px 7px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+}
+
+.planner-day-form select:focus {
+    outline: 2px solid var(--secondary);
+    outline-offset: 1px;
+    border-color: var(--primary);
+}
+
+.planner-day-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.planner-save-btn,
+.planner-remove-btn {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    padding: 10px 5px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.planner-save-btn {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.planner-remove-btn {
+    background: #FFF0F0;
+    color: #B42318;
+    border: 1px solid #F3D0D0;
+}
+
+.planner-remove-btn:hover {
+    background: #FFE0E0;
+}
+
+.planner-remove-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* No outfits */
+
+.planner-empty-notice {
+    padding: 28px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+}
+
+.planner-empty-notice h3 {
+    color: var(--primary);
+    margin: 0 0 12px;
+}
+
+.planner-empty-notice p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Responsive layouts */
+
+@media (max-width: 1500px) {
+    .planner-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .planner-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .planner-container {
+        padding: 32px 16px 60px;
+    }
+
+    .planner-header h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .planner-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .planner-week-nav {
+        padding: 15px 10px;
+        gap: 8px;
+    }
+
+    .planner-week-title h2 {
+        font-size: 14px;
+    }
+
+    .planner-nav-btn {
+        font-size: 11px;
+        padding: 9px 7px;
+    }
+
+    .planner-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .planner-day-card {
+        min-height: 280px;
+    }
+}
+
+
+/* ===================================
+   CALENDAR TO VISUAL OUTFIT PICKER
+   Styles added without changing calendar PHP
+=================================== */
+
+.planner-grid {
+    width: 100%;
+}
+
+.planner-day-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    min-width: 0;
+}
+
+.planner-choose-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 8px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.planner-choose-btn:hover {
+    background: #4D2530;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.planner-choose-btn:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 2px;
+}
+
+.planner-clear-form {
+    margin: 0;
+    width: 100%;
+}
+
+.planner-clear-form .planner-remove-btn {
+    width: 100%;
+}
+
+.outfit-selection-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 24px;
+    margin: 0 0 28px;
+    border-radius: 14px;
+    background: #E8F3F8;
+    color: var(--tertiary);
+}
+
+.outfit-selection-banner strong {
+    font-size: 13px;
+}
+
+.outfit-selection-banner p {
+    margin: 5px 0 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.outfit-selection-banner a {
+    color: var(--primary);
+    text-decoration: underline;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.outfit-select-area {
+    padding: 0 22px 22px;
+}
+
+.outfit-select-form {
+    margin: 0;
+}
+
+.select-outfit-btn {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: var(--white);
+}
+
+.select-outfit-btn:hover {
+    background: #4D2530;
+}
+
+.outfit-select-unavailable {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
