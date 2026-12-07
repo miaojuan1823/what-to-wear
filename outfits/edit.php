@@ -313,8 +313,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
+<?php $siteNavActive = 'outfits'; require __DIR__ . '/../includes/site_nav.php'; ?>
 
-<div class="outfit-create-container">
+<div class="outfit-create-container" id="main-content">
 
     <!-- Page Header -->
     <div class="outfit-create-header">

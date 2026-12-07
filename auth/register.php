@@ -82,6 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <link rel="stylesheet"
           href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/welcome_entry.css">
 </head>
 
 <body>
@@ -89,6 +90,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="auth-container">
 
     <div class="auth-card">
+
+        <a class="auth-back-link" href="../index.php" aria-label="Back to welcome page" title="Back to welcome page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+                <path d="M9 12h11" />
+            </svg>
+        </a>
+
+
 
         <h1>What to Wear?</h1>
         <h2>Create an Account</h2>

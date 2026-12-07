@@ -1,0 +1,544 @@
+/* What to Wear? public welcome and authentication back link.*/
+.welcome-page {
+    --welcome-burgundy: #64313E;
+    --welcome-ink: #2B2D42;
+    --welcome-muted: #73717A;
+    --welcome-blue: #C1DBE8;
+    --welcome-cream: #F7F8F9;
+    margin: 0;
+    min-height: 100vh;
+    color: var(--welcome-ink);
+    background: #F7F8F9;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.welcome-page *, .welcome-page *::before, .welcome-page *::after {
+    box-sizing: border-box;
+}
+
+.welcome-page a {
+    text-decoration: none;
+}
+
+.welcome-layout {
+    max-width: 1320px;
+    min-height: 100vh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 24px clamp(22px, 6vw, 94px) 20px;
+}
+
+.welcome-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.welcome-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    color: var(--welcome-burgundy);
+}
+
+.welcome-brand-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    background: var(--welcome-burgundy);
+    color: white;
+    border-radius: 12px;
+}
+
+.welcome-brand-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.welcome-header-login {
+    color: var(--welcome-burgundy);
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 0;
+}
+
+.welcome-header-login:hover {
+    text-decoration: underline;
+}
+
+.welcome-main {
+    flex: 1;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    gap: clamp(36px, 5vw, 82px);
+    padding: 44px 0;
+}
+
+.welcome-copy {
+    max-width: 595px;
+}
+
+.welcome-eyebrow {
+    color: var(--welcome-burgundy);
+    font-size: 11px;
+    letter-spacing: .17em;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.welcome-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #D5B2BB;
+    box-shadow: 0 0 0 5px #F3E5E8;
+}
+
+.welcome-copy h1 {
+    font-size: clamp(32px, 3.5vw, 50px);
+    letter-spacing: -.065em;
+    line-height: 1.11;
+    font-weight: 800;
+    margin: 25px 0 23px;
+    color: var(--welcome-ink);
+}
+
+.welcome-copy h1 span {
+    color: var(--welcome-burgundy);
+}
+
+.welcome-intro {
+    color: #686575;
+    font-size: clamp(15px, 1.5vw, 17px);
+    line-height: 1.85;
+    max-width: 530px;
+    margin: 0 0 32px;
+}
+
+.welcome-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.welcome-page .welcome-btn {
+    min-height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 23px;
+    border-radius: 11px;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: transform .17s ease, background .17s ease, box-shadow .17s ease;
+}
+
+.welcome-page .welcome-btn:hover {
+    transform: translateY(-2px);
+}
+
+.welcome-page .welcome-btn:focus-visible, .welcome-page a:focus-visible {
+    outline: 3px solid #B3D7E8;
+    outline-offset: 3px;
+}
+
+.welcome-btn-primary {
+    background: var(--welcome-burgundy);
+    color: #FFF;
+    box-shadow: 0 9px 20px rgba(100,49,62,.14);
+}
+
+.welcome-btn-primary:hover {
+    background: #502633;
+}
+
+.welcome-btn-primary span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.welcome-btn-secondary {
+    background: #FFF;
+    border: 1px solid #E5DBDE;
+    color: var(--welcome-burgundy);
+}
+
+.welcome-btn-secondary:hover {
+    background: #FFF8FA;
+}
+
+.welcome-footnote {
+    font-size: 12px;
+    color: #8B8790;
+    margin: 16px 0 0;
+}
+
+.welcome-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px 20px;
+    margin-top: 54px;
+    color: #6B6B75;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.welcome-highlights span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.welcome-highlights span span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    color: var(--welcome-burgundy);
+    background: #E8F0F5;
+    font-size: 11px;
+}
+
+.welcome-art {
+    min-width: 0;
+    isolation: isolate;
+    min-height: 465px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.welcome-art::before {
+    content: '';
+    position: absolute;
+    inset: 5% 0 4% 0;
+    background: #E4EDF1;
+    border-radius: 49% 51% 45% 55% / 42% 40% 60% 58%;
+    z-index: -2;
+    transform: rotate(-6deg);
+}
+
+.welcome-art-orb {
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.welcome-art-orb-one {
+    width: 86px;
+    height: 86px;
+    background: #DFBEC7;
+    right: 2%;
+    top: 8%;
+}
+
+.welcome-art-orb-two {
+    width: 38px;
+    height: 38px;
+    background: #9CBED2;
+    left: 3%;
+    bottom: 10%;
+}
+
+.welcome-lookbook {
+    width: min(100%, 440px);
+    background: white;
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 22px 62px rgba(43,45,66,.10);
+    transform: rotate(-3deg);
+    border: 1px solid rgba(143,124,132,.12);
+}
+
+.lookbook-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.lookbook-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--welcome-ink);
+}
+
+.lookbook-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.lookbook-dots i {
+    width: 7px;
+    height: 7px;
+    background: #DBC8D0;
+    border-radius: 50%;
+}
+
+.lookbook-subtitle {
+    font-size: 11px;
+    color: #88838B;
+    margin-top: 5px;
+    margin-bottom: 17px;
+}
+
+.lookbook-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 9px;
+}
+
+.lookbook-item {
+    min-width: 0;
+    background: #F7F6F5;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 4.6;
+    padding: 7px;
+}
+
+.lookbook-item:nth-child(2) {
+    background: #F0F5F7;
+}
+
+.lookbook-item:nth-child(3) {
+    background: #F7F2F0;
+}
+
+.lookbook-item svg {
+    width: 100%;
+    height: 100%;
+    max-height: 166px;
+}
+
+.lookbook-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #8B8088;
+    font-size: 11px;
+    margin-top: 17px;
+    gap: 12px;
+}
+
+.lookbook-bottom div {
+    display: flex;
+    align-items: center;
+    padding-left: 4px;
+}
+
+.lookbook-swatch {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border: 2px solid white;
+    border-radius: 50%;
+    margin-left: -4px;
+}
+
+.lookbook-swatch-1 {
+    background: #D9A7B2;
+}
+
+.lookbook-swatch-2 {
+    background: #80A0B9;
+}
+
+.lookbook-swatch-3 {
+    background: #AD917E;
+}
+
+.welcome-floating-note {
+    position: absolute;
+    right: -2%;
+    bottom: 11%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 12px 34px rgba(43,45,66,.12);
+    padding: 13px 17px;
+    transform: rotate(5deg);
+    color: #65606C;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.welcome-floating-note strong {
+    color: var(--welcome-burgundy);
+    font-weight: 800;
+}
+
+.welcome-floating-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #F6E6EA;
+    color: var(--welcome-burgundy);
+    font-size: 17px;
+}
+
+.welcome-footer {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    color: #AAA2A9;
+    padding: 10px 0;
+}
+/* Small, accessible back arrow on the existing login and sign-up cards. */
+.auth-card {
+    position: relative;
+    padding-top: 69px;
+}
+
+.auth-card .auth-back-link {
+    position: absolute;
+    top: 17px;
+    left: 20px;
+    width: 37px;
+    height: 37px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: #64313E;
+    background: #F7F8F9;
+    border: 1px solid #EEE7EA;
+    text-decoration: none;
+    transition: background .15s ease, transform .15s ease;
+}
+
+.auth-card .auth-back-link:hover {
+    background: #E8F3F8;
+    transform: translateX(-2px);
+}
+
+.auth-card .auth-back-link:focus-visible {
+    outline: 3px solid #C1DBE8;
+    outline-offset: 2px;
+}
+
+.auth-card .auth-back-link svg {
+    width: 19px;
+    height: 19px;
+}
+
+@media (max-width: 920px) {
+    .welcome-main {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 50px 0 24px;
+    }
+    .welcome-copy {
+        max-width: 650px;
+    }
+    .welcome-art {
+        min-height: 360px;
+        max-width: 550px;
+        width: 100%;
+        margin: 20px auto;
+    }
+    .welcome-lookbook {
+        max-width: 390px;
+    }
+    .welcome-highlights {
+        margin-top: 36px;
+    }
+}
+
+@media (max-width: 500px) {
+    .welcome-layout {
+        padding: 18px 21px 14px;
+    }
+    .welcome-brand {
+        font-size: 16px;
+        gap: 8px;
+    }
+    .welcome-brand-icon {
+        width: 37px;
+        height: 37px;
+        border-radius: 10px;
+    }
+    .welcome-brand-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+    .welcome-header-login {
+        font-size: 13px;
+    }
+    .welcome-main {
+        padding: 48px 0 24px;
+    }
+    .welcome-copy h1 {
+        font-size: clamp(30px, 8vw, 40px);
+        margin: 19px 0 17px;
+    }
+    .welcome-intro {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+    .welcome-actions {
+        gap: 10px;
+    }
+    .welcome-page .welcome-btn {
+        width: 100%;
+        min-height: 50px;
+    }
+    .welcome-highlights {
+        gap: 11px 16px;
+        margin-top: 28px;
+    }
+    .welcome-art {
+        min-height: 298px;
+        margin: 22px auto;
+    }
+    .welcome-lookbook {
+        width: 91%;
+        padding: 16px;
+        border-radius: 17px;
+    }
+    .lookbook-title {
+        font-size: 16px;
+    }
+    .lookbook-subtitle {
+        font-size: 10px;
+    }
+    .lookbook-items {
+        gap: 5px;
+    }
+    .welcome-floating-note {
+        right: -1%;
+        bottom: 2%;
+        padding: 9px 11px;
+    }
+    .auth-card {
+        padding-top: 65px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-page .welcome-btn, .auth-card .auth-back-link {
+        transition: none;
+    }
+}

@@ -2,6 +2,7 @@
 <?php
 require_once __DIR__ . '/../includes/session.php';
 requireLogin();
+require_once __DIR__ . '/csrf.php';
 
 require_once __DIR__ . '/../config/database.php';
 
@@ -10,6 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     exit('Method not allowed.');
 }
+
+wardrobeRequireValidCsrf();
 
 // Check the clothing ID
 $clothing_id = filter_input(

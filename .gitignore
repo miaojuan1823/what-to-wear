@@ -1,27 +1,35 @@
-# Local environment and credentials
+# Secrets and machine-specific configuration
 .env
 .env.*
 !.env.example
-config/local.php
+/config/local.php
 
-# User-uploaded images
+# User-generated images: never publish real participant photos
 /uploads/*
+!/uploads/.htaccess
 !/uploads/.gitkeep
 
-# Dependencies
+# Add any actual private upload directories in the current project below.
+# Keep the security configuration files (e.g. .htaccess) tracked.
+
+# Development-only utilities
+/test_db.php
+/phpinfo.php
+
+# Dependencies and tooling
 /vendor/
 /node_modules/
-
-# Editor and operating system files
-.vscode/
+/.vscode/
+/.idea/
 .DS_Store
 Thumbs.db
 
 # Logs and temporary files
 *.log
 *.tmp
+*.cache
 
-# Database exports and backups
+# Local database backups / exports and archives
 *.sql
 *.bak
 *.zip

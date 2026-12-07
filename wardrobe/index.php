@@ -1,8 +1,10 @@
 <?php
 require_once __DIR__ . '/../includes/session.php';
 requireLogin();
+require_once __DIR__ . '/csrf.php';
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/tag_helpers.php';
 
 // 1. Get search and filter values
 $search = trim($_GET['search'] ?? '');
@@ -40,7 +42,7 @@ if (!in_array($occasion, $occasion_options, true)) {
 
 // 4. Start with the base SQL query
 $sql = "SELECT clothing_id, clothing_name, category,
-               color, image_path
+               color, occasion, image_path
         FROM clothing_items
         WHERE user_id = ?";
 
@@ -72,7 +74,7 @@ if ($weather !== '') {
 
 // 8. Add occasion filter
 if ($occasion !== '') {
-    $sql .= " AND occasion = ?";
+    $sql .= " AND FIND_IN_SET(?, REPLACE(occasion, ', ', ',')) > 0";
     $params[] = $occasion;
 }
 
@@ -101,11 +103,13 @@ $success = isset($_GET['success']);
 
     <link rel="stylesheet"
           href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/wardrobe_tags.css">
 </head>
 
 <body>
+<?php $siteNavActive = 'wardrobe'; require __DIR__ . '/../includes/site_nav.php'; ?>
 
-<div class="my-wardrobe-container">
+<div class="my-wardrobe-container" id="main-content">
 
     <div class="my-wardrobe-header">
         <div>
@@ -321,13 +325,23 @@ $success = isset($_GET['success']);
                             ) ?>
                         </p>
 
-                        <span>
-                            <?= htmlspecialchars(
-                                $item['color'] ?? 'No colour',
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </span>
+                        <?php if (!empty($item['color'])): ?>
+                            <div class="wardrobe-card-tag-list">
+                                <div class="wardrobe-tag-caption">Colours</div>
+                                <?php foreach (wardrobeSplitTags($item['color']) as $tag): ?>
+                                    <span class="wardrobe-card-tag"><?= wardrobeTagEsc($tag) ?></span>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if (!empty($item['occasion'])): ?>
+                            <div class="wardrobe-card-tag-list">
+                                <div class="wardrobe-tag-caption">Occasions</div>
+                                <?php foreach (wardrobeSplitTags($item['occasion']) as $tag): ?>
+                                    <span class="wardrobe-card-tag wardrobe-card-tag--occasion"><?= wardrobeTagEsc($tag) ?></span>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
 
                         
                         <div class="clothing-actions">
@@ -345,6 +359,7 @@ $success = isset($_GET['success']);
                                 class="delete-clothing-form"
                                 onsubmit="return confirm('Are you sure you want to delete this clothing item?');"
                             >
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(wardrobeCsrfToken(), ENT_QUOTES, 'UTF-8') ?>">
                                 <input
                                     type="hidden"
                                     name="clothing_id"

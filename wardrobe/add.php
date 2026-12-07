@@ -2,11 +2,15 @@
 <?php
 require_once __DIR__ . '/../includes/session.php';
 requireLogin();
+require_once __DIR__ . '/csrf.php';
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/tag_helpers.php';
 
 $errors = [];
 $success = false;
+$selectedColors = [];
+$selectedOccasions = [];
 
 $categories = [
     'Tops', 'Bottoms', 'Dresses',
@@ -17,19 +21,21 @@ $weather_options = [
     'Hot', 'Mild', 'Cold', 'All Weather'
 ];
 
-$occasion_options = [
-    'Casual', 'Formal', 'Work',
-    'Sports', 'Party'
-];
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    wardrobeRequireValidCsrf();
 
     // Get submitted clothing details
     $clothing_name = trim($_POST['clothing_name'] ?? '');
     $category = $_POST['category'] ?? '';
-    $color = trim($_POST['color'] ?? '');
+    $selectedColors = wardrobeCollectColours(
+        $_POST['colors'] ?? [], $_POST['custom_colors'] ?? '', $errors
+    );
+    $selectedOccasions = wardrobeCollectOccasions(
+        $_POST['occasions'] ?? [], $errors
+    );
+    $color = implode(',', $selectedColors);
     $weather = $_POST['weather_suitability'] ?? '';
-    $occasion = $_POST['occasion'] ?? '';
+    $occasion = implode(',', $selectedOccasions);
     $notes = trim($_POST['notes'] ?? '');
 
     // 1. Validate form fields
@@ -42,18 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Please select a valid category.';
     }
 
-    if (mb_strlen($color) > 50) {
-        $errors[] = 'Colour must be 50 characters or fewer.';
-    }
-
     if ($weather !== '' &&
         !in_array($weather, $weather_options, true)) {
         $errors[] = 'Invalid weather suitability.';
-    }
-
-    if ($occasion !== '' &&
-        !in_array($occasion, $occasion_options, true)) {
-        $errors[] = 'Invalid occasion.';
     }
 
     // 2. Validate the uploaded image
@@ -173,11 +170,13 @@ $success = isset($_GET['success']);
 
     <link rel="stylesheet"
           href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/wardrobe_tags.css">
 </head>
 
 <body>
+<?php $siteNavActive = 'wardrobe'; require __DIR__ . '/../includes/site_nav.php'; ?>
 
-<div class="wardrobe-container">
+<div class="wardrobe-container" id="main-content">
 
     <div class="wardrobe-form-card">
 
@@ -211,6 +210,7 @@ $success = isset($_GET['success']);
         <form class="clothing-form"
               method="POST"
               enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(wardrobeCsrfToken(), ENT_QUOTES, 'UTF-8') ?>">
 
             <!-- Clothing Name -->
             <div class="form-group">
@@ -252,18 +252,53 @@ $success = isset($_GET['success']);
                     </select>
                 </div>
 
-                <div class="form-group">
-                    <label for="color">
-                        Colour
-                    </label>
+                <fieldset class="form-group wardrobe-tag-group">
+                    <legend>Colour (select all that apply)</legend>
 
-                    <input
-                        type="text"
-                        id="color"
-                        name="color"
-                        placeholder="e.g. White"
-                    >
-                </div>
+                    <!-- Tags appear here after the user selects an option. -->
+                    <div class="wardrobe-tag-selected" aria-live="polite"></div>
+
+                    <details class="wardrobe-tag-picker" data-placeholder="Select colours">
+                        <summary class="wardrobe-tag-summary">
+                            <span class="wardrobe-tag-summary-text">Select colours</span>
+                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </summary>
+
+                        <div class="wardrobe-tag-dropdown">
+                            <label class="wardrobe-tag-search-label">
+                                <span class="wardrobe-visually-hidden">Search colours...</span>
+                                <input type="search" class="wardrobe-tag-search"
+                                       autocomplete="off" placeholder="Search colours..."
+                                       aria-label="Search colours...">
+                            </label>
+
+                            <div class="wardrobe-tag-options">
+                                <?php foreach (wardrobeColourOptions() as $choice): ?>
+                                    <label class="wardrobe-tag-choice">
+                                        <input type="checkbox" name="colors[]"
+                                               value="<?= wardrobeTagEsc($choice) ?>"
+                                               <?= wardrobeHasTag($selectedColors, $choice) ? 'checked' : '' ?>>
+                                        <span class="wardrobe-tag-option-name"><?= wardrobeTagEsc($choice) ?></span>
+                                        <span class="wardrobe-tag-option-check" aria-hidden="true">✓</span>
+                                    </label>
+                                <?php endforeach; ?>
+                            </div>
+                            <p class="wardrobe-tag-no-results" hidden>No matching colours found.</p>
+                        </div>
+                    </details>
+
+                    <label class="wardrobe-custom-label" for="custom_colors">Other shades (optional)</label>
+                    <input class="wardrobe-custom-colour" type="text"
+                           id="custom_colors" name="custom_colors" maxlength="150"
+                           placeholder="e.g. Light Blue, Tan"
+                           value="<?= wardrobeTagEsc(wardrobeCustomColours($selectedColors)) ?>">
+
+                    <p class="wardrobe-tag-hint">Choose several colours. You can also enter custom shades below.</p>
+                </fieldset>
 
             </div>
 
@@ -291,25 +326,47 @@ $success = isset($_GET['success']);
                     </select>
                 </div>
 
-                <div class="form-group">
-                    <label for="occasion">
-                        Occasion
-                    </label>
+                <fieldset class="form-group wardrobe-tag-group">
+                    <legend>Occasion (select all that apply)</legend>
 
-                    <select
-                        id="occasion"
-                        name="occasion"
-                    >
-                        <option value="">
-                            Select Occasion
-                        </option>
-                        <option value="Casual">Casual</option>
-                        <option value="Formal">Formal</option>
-                        <option value="Work">Work</option>
-                        <option value="Sports">Sports</option>
-                        <option value="Party">Party</option>
-                    </select>
-                </div>
+                    <!-- Tags appear here after the user selects an option. -->
+                    <div class="wardrobe-tag-selected" aria-live="polite"></div>
+
+                    <details class="wardrobe-tag-picker" data-placeholder="Select occasions">
+                        <summary class="wardrobe-tag-summary">
+                            <span class="wardrobe-tag-summary-text">Select occasions</span>
+                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </summary>
+
+                        <div class="wardrobe-tag-dropdown">
+                            <label class="wardrobe-tag-search-label">
+                                <span class="wardrobe-visually-hidden">Search occasions...</span>
+                                <input type="search" class="wardrobe-tag-search"
+                                       autocomplete="off" placeholder="Search occasions..."
+                                       aria-label="Search occasions...">
+                            </label>
+
+                            <div class="wardrobe-tag-options">
+                                <?php foreach (wardrobeOccasionOptions() as $choice): ?>
+                                    <label class="wardrobe-tag-choice">
+                                        <input type="checkbox" name="occasions[]"
+                                               value="<?= wardrobeTagEsc($choice) ?>"
+                                               <?= wardrobeHasTag($selectedOccasions, $choice) ? 'checked' : '' ?>>
+                                        <span class="wardrobe-tag-option-name"><?= wardrobeTagEsc($choice) ?></span>
+                                        <span class="wardrobe-tag-option-check" aria-hidden="true">✓</span>
+                                    </label>
+                                <?php endforeach; ?>
+                            </div>
+                            <p class="wardrobe-tag-no-results" hidden>No matching occasions found.</p>
+                        </div>
+                    </details>
+
+                    <p class="wardrobe-tag-hint">Choose every occasion suitable for this garment.</p>
+                </fieldset>
 
             </div>
 
@@ -358,6 +415,7 @@ $success = isset($_GET['success']);
 
 </div>
 
+<script src="../assets/js/wardrobe_tags.js" defer></script>
 </body>
 </html>
 

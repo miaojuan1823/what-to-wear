@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 :root {
     /* Official What to Wear colour palette */
@@ -6,16 +6,14 @@
     --secondary: #C1DBE8;
     --tertiary: #2B2D42;
     --neutral: #F7F8F9;
-
     /* Supporting colours */
     --white: #FFFFFF;
     --text: #2B2D42;
     --text-muted: #73717A;
     --border: #E6E3E6;
     --error: #B42318;
-
     /* Design tokens */
-    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --font-main: "Plus Jakarta Sans", sans-serif;
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 20px;
@@ -31,9 +29,7 @@ body {
     background: var(--neutral);
     color: var(--text);
 }
-
 /* Authentication layout */
-
 .auth-container {
     min-height: 100vh;
     display: flex;
@@ -73,9 +69,7 @@ body {
     font-size: 14px;
     line-height: 1.6;
 }
-
 /* Form elements */
-
 form {
     display: flex;
     flex-direction: column;
@@ -106,9 +100,7 @@ input:focus {
     outline-offset: 1px;
     border-color: var(--primary);
 }
-
 /* Buttons */
-
 button {
     width: 100%;
     padding: 14px 20px;
@@ -131,9 +123,7 @@ button:focus-visible {
     outline: 3px solid var(--secondary);
     outline-offset: 3px;
 }
-
 /* Links and feedback */
-
 .auth-link {
     margin-top: 24px;
     text-align: center;
@@ -160,22 +150,16 @@ button:focus-visible {
 .error-box p {
     margin: 5px 0;
 }
-
 /* Mobile responsiveness */
-
 @media (max-width: 480px) {
     .auth-card {
         padding: 28px 22px;
     }
-
     .auth-card h1 {
         font-size: 26px;
     }
 }
-
-
 /* Success messages */
-
 .success-box {
     background: #E8F3F8;
     color: var(--tertiary);
@@ -184,9 +168,7 @@ button:focus-visible {
     font-size: 13px;
     margin-top: 20px;
 }
-
 /* Dashboard */
-
 .dashboard-container {
     min-height: 100vh;
     background: var(--neutral);
@@ -261,21 +243,18 @@ button:focus-visible {
     .dashboard-header {
         padding: 16px;
     }
-
     .dashboard-header h1 {
         font-size: 18px;
     }
-
     .dashboard-content {
         padding: 30px 18px;
     }
 }
-
-
 /* ===================================
-   ADD CLOTHING PAGE - REFINED LAYOUT
-=================================== */
 
+   ADD CLOTHING PAGE - REFINED LAYOUT
+
+   =================================== */
 .wardrobe-container {
     min-height: 100vh;
     background: var(--neutral);
@@ -306,9 +285,7 @@ button:focus-visible {
     margin-bottom: 32px;
     line-height: 1.6;
 }
-
 /* Form layout */
-
 .clothing-form {
     display: flex;
     flex-direction: column;
@@ -364,9 +341,7 @@ button:focus-visible {
     outline-offset: 1px;
     border-color: var(--primary);
 }
-
 /* Image upload */
-
 .clothing-form input[type="file"] {
     height: auto;
     padding: 16px;
@@ -386,9 +361,7 @@ button:focus-visible {
     font-weight: 600;
     cursor: pointer;
 }
-
 /* Submit button */
-
 .clothing-form button[type="submit"] {
     width: 100%;
     margin-top: 12px;
@@ -410,42 +383,33 @@ button:focus-visible {
     font-weight: 600;
     text-decoration: none;
 }
-
 /* Mobile responsiveness */
-
 @media (max-width: 600px) {
     .wardrobe-container {
         padding: 24px 14px;
     }
-
     .wardrobe-form-card {
         padding: 28px 20px;
     }
-
     .wardrobe-form-card h1 {
         font-size: 24px;
     }
-
     .form-row {
         grid-template-columns: 1fr;
         gap: 20px;
     }
 }
-
-
 /* Clothing form feedback */
-
 .wardrobe-form-card .success-box,
 .wardrobe-form-card .error-box {
     margin: 20px 0;
     line-height: 1.6;
 }
-
-
 /* ===================================
-   MY WARDROBE PAGE
-=================================== */
 
+   MY WARDROBE PAGE
+
+   =================================== */
 .my-wardrobe-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -490,8 +454,11 @@ button:focus-visible {
 .clothing-grid {
     display: grid;
     grid-template-columns: repeat(
+
         auto-fill,
+
         minmax(230px, 1fr)
+
     );
     gap: 24px;
 }
@@ -572,30 +539,29 @@ button:focus-visible {
         flex-direction: column;
         align-items: flex-start;
     }
-
     .my-wardrobe-container {
         padding: 28px 16px;
     }
-
     .clothing-grid {
         grid-template-columns: repeat(
+
             auto-fill,
+
             minmax(160px, 1fr)
+
         );
         gap: 14px;
     }
-
     .clothing-card img,
     .no-image {
         height: 190px;
     }
 }
-
-
 /* ===================================
-   CLOTHING CARD ACTIONS
-=================================== */
 
+   CLOTHING CARD ACTIONS
+
+   =================================== */
 .clothing-actions {
     display: flex;
     gap: 10px;
@@ -641,10 +607,7 @@ button:focus-visible {
 .delete-clothing-btn:hover {
     background: #FFE0E0;
 }
-
-
 /* Edit Clothing - Current Image */
-
 .current-clothing-image {
     display: block;
     width: 100%;
@@ -655,12 +618,11 @@ button:focus-visible {
     border: 1px solid var(--border);
     background: var(--neutral);
 }
-
-
 /* ===================================
-   MY WARDROBE - SEARCH & FILTER
-=================================== */
 
+   MY WARDROBE - SEARCH & FILTER
+
+   =================================== */
 .wardrobe-filter-form {
     display: flex;
     flex-direction: column;
@@ -741,28 +703,24 @@ button:focus-visible {
     .wardrobe-filter-form {
         padding: 20px;
     }
-
     .filter-options {
         grid-template-columns: 1fr;
         gap: 16px;
     }
-
     .filter-actions {
         flex-direction: column;
         align-items: stretch;
     }
-
     .apply-filter-btn,
     .clear-filter-btn {
         width: 100%;
     }
 }
-
-
 /* ===================================
-   CREATE OUTFIT PAGE
-=================================== */
 
+   CREATE OUTFIT PAGE
+
+   =================================== */
 .outfit-create-container {
     width: 100%;
     max-width: 1150px;
@@ -802,9 +760,7 @@ button:focus-visible {
     gap: 28px;
     margin: 0;
 }
-
 /* White form sections */
-
 .outfit-form-section {
     padding: 36px;
     background: var(--white);
@@ -861,9 +817,7 @@ button:focus-visible {
     outline-offset: 1px;
     border-color: var(--primary);
 }
-
 /* Clothing selection heading */
-
 .outfit-section-heading {
     display: flex;
     justify-content: space-between;
@@ -889,14 +843,15 @@ button:focus-visible {
     text-decoration: none;
     white-space: nowrap;
 }
-
 /* Selectable clothing cards */
-
 .outfit-clothing-grid {
     display: grid;
     grid-template-columns: repeat(
+
         auto-fill,
+
         minmax(180px, 1fr)
+
     );
     gap: 18px;
 }
@@ -927,6 +882,7 @@ button:focus-visible {
     border: 2px solid var(--border);
     border-radius: 14px;
     transition: border-color 0.2s,
+
                 box-shadow 0.2s;
 }
 
@@ -968,16 +924,16 @@ button:focus-visible {
     color: var(--primary);
     font-size: 12px;
 }
-
 /* Selected clothing state */
-
 .outfit-choice-input:checked
+
 + .outfit-choice-visual {
     border-color: var(--primary);
     box-shadow: 0 0 0 2px rgba(100,49,62,0.12);
 }
 
 .outfit-choice-input:focus-visible
+
 + .outfit-choice-visual {
     outline: 3px solid var(--secondary);
     outline-offset: 3px;
@@ -986,9 +942,7 @@ button:focus-visible {
 .outfit-choice:hover .outfit-choice-visual {
     border-color: var(--primary);
 }
-
 /* Save outfit */
-
 .outfit-submit-section {
     display: flex;
     justify-content: flex-end;
@@ -1001,62 +955,48 @@ button:focus-visible {
     background: var(--primary);
     border-radius: 10px;
 }
-
 /* Mobile responsiveness */
-
 @media (max-width: 600px) {
-
     .outfit-create-container {
         padding: 28px 16px 56px;
     }
-
     .outfit-create-header h1 {
         font-size: 26px;
     }
-
     .outfit-form-section {
         padding: 22px 18px;
     }
-
     .outfit-section-heading {
         align-items: flex-start;
         flex-direction: column;
     }
-
     .outfit-clothing-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
-
     .outfit-choice-visual img,
     .outfit-no-image {
         height: 145px;
     }
-
     .outfit-submit-section {
         display: block;
     }
-
     .save-outfit-btn {
         width: 100%;
     }
 }
-
-
 /* ===================================
+
    MY OUTFITS PAGE
-=================================== */
 
+   =================================== */
 /* Main Container */
-
 .my-outfits-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 56px 24px 80px;
 }
-
 /* Page Header */
-
 .my-outfits-header {
     display: flex;
     justify-content: space-between;
@@ -1081,40 +1021,38 @@ button:focus-visible {
 .my-outfits-container > .success-box {
     margin-bottom: 28px;
 }
-
 /* Outfit Grid */
-
 .outfits-grid {
     display: grid;
     grid-template-columns: repeat(
+
         auto-fill,
+
         minmax(290px, 1fr)
+
     );
     gap: 28px;
     margin-bottom: 36px;
 }
-
 /* Outfit Card */
-
 .saved-outfit-card {
     min-width: 0;
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
+    transition: transform 0.2s,
 
-    transition:
-        transform 0.2s,
         box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
 }
 
 .saved-outfit-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 10px 28px rgba(43,45,66,0.08);
 }
-
 /* Image Collage */
-
 .outfit-image-collage {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1149,11 +1087,10 @@ button:focus-visible {
     font-size: 12px;
     text-align: center;
 }
-
 /* Outfit Information */
-
 .saved-outfit-info {
     padding: 22px;
+    flex: 1;
 }
 
 .saved-outfit-info h3 {
@@ -1178,9 +1115,7 @@ button:focus-visible {
     font-size: 12px;
     font-weight: 600;
 }
-
 /* Outfit Notes */
-
 .saved-outfit-notes {
     margin: 16px 0 0;
     color: var(--text-muted);
@@ -1193,7 +1128,6 @@ button:focus-visible {
     color: var(--tertiary);
     font-size: 12px;
     line-height: 1.6;
-
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -1206,45 +1140,35 @@ button:focus-visible {
     font-weight: 600;
     margin: 12px 0 0;
 }
-
 /* Responsive */
-
 @media (max-width: 600px) {
-
     .my-outfits-container {
         padding: 28px 16px 56px;
     }
-
     .my-outfits-header {
         flex-direction: column;
         align-items: flex-start;
         gap: 20px;
     }
-
     .my-outfits-header h1 {
         font-size: 26px;
     }
-
     .outfits-grid {
         grid-template-columns: 1fr;
         gap: 18px;
     }
-
     .outfit-image-collage {
         grid-template-rows: repeat(2, 125px);
     }
-
 }
-
-
 /* ===================================
    OUTFIT CARD ACTION BUTTONS
-=================================== */
-
+   =================================== */
 .outfit-card-actions {
     display: flex;
     gap: 12px;
-    margin-top: 22px;
+    margin-top: auto;
+    padding: 0 22px 22px;
 }
 
 .edit-outfit-btn,
@@ -1294,20 +1218,17 @@ button:focus-visible {
         flex-direction: column;
     }
 }
-
-
 /* ===================================
-   7-DAY OUTFIT PLANNER
-=================================== */
 
+   7-DAY OUTFIT PLANNER
+
+   =================================== */
 .planner-container {
     max-width: 1450px;
     margin: 0 auto;
     padding: 52px 24px 80px;
 }
-
 /* Header */
-
 .planner-header {
     display: flex;
     justify-content: space-between;
@@ -1348,16 +1269,12 @@ button:focus-visible {
 .planner-outfits-link:hover {
     background: #4D2530;
 }
-
 /* Feedback */
-
 .planner-container > .success-box,
 .planner-container > .error-box {
     margin-bottom: 22px;
 }
-
 /* Week navigation */
-
 .planner-week-nav {
     display: flex;
     justify-content: space-between;
@@ -1402,9 +1319,7 @@ button:focus-visible {
 .planner-nav-btn:hover {
     background: var(--secondary);
 }
-
 /* Seven-day grid */
-
 .planner-grid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -1456,9 +1371,20 @@ button:focus-visible {
     font-size: 11px;
     font-weight: 700;
 }
-
+/* Birthday Marker */
+.planner-birthday-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 6px 11px;
+    background: #FFF0F4;
+    color: #64313E;
+    border: 1px solid #E8C5D0;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
 /* Display the planned outfit */
-
 .planner-current-plan {
     flex: 1;
     padding: 20px 0;
@@ -1492,9 +1418,7 @@ button:focus-visible {
     font-size: 11px;
     font-weight: 600;
 }
-
 /* Daily form */
-
 .planner-day-form {
     display: flex;
     flex-direction: column;
@@ -1563,9 +1487,7 @@ button:focus-visible {
     opacity: 0.4;
     cursor: not-allowed;
 }
-
 /* No outfits */
-
 .planner-empty-notice {
     padding: 28px;
     margin-bottom: 24px;
@@ -1584,9 +1506,7 @@ button:focus-visible {
     font-size: 14px;
     margin-bottom: 20px;
 }
-
 /* Responsive layouts */
-
 @media (max-width: 1500px) {
     .planner-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1597,11 +1517,9 @@ button:focus-visible {
     .planner-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
     .planner-container {
         padding: 32px 16px 60px;
     }
-
     .planner-header h1 {
         font-size: 26px;
     }
@@ -1612,36 +1530,31 @@ button:focus-visible {
         align-items: flex-start;
         flex-direction: column;
     }
-
     .planner-week-nav {
         padding: 15px 10px;
         gap: 8px;
     }
-
     .planner-week-title h2 {
         font-size: 14px;
     }
-
     .planner-nav-btn {
         font-size: 11px;
         padding: 9px 7px;
     }
-
     .planner-grid {
         grid-template-columns: 1fr;
     }
-
     .planner-day-card {
         min-height: 280px;
     }
 }
-
-
 /* ===================================
-   CALENDAR TO VISUAL OUTFIT PICKER
-   Styles added without changing calendar PHP
-=================================== */
 
+   CALENDAR TO VISUAL OUTFIT PICKER
+
+   Styles added without changing calendar PHP
+
+   =================================== */
 .planner-grid {
     width: 100%;
 }
@@ -1745,4 +1658,1213 @@ button:focus-visible {
     color: var(--text-muted);
     font-size: 13px;
     line-height: 1.5;
+}
+/* ===================================
+
+   CALENDAR OUTFIT IMAGE PREVIEW
+
+   =================================== */
+.planner-outfit-preview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin: 14px 0 8px;
+}
+
+.planner-outfit-thumb {
+    aspect-ratio: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--neutral);
+}
+
+.planner-outfit-thumb img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.planner-outfit-thumb span {
+    padding: 3px;
+    text-align: center;
+    font-size: 9px;
+    color: var(--text-muted);
+}
+
+.planner-current-plan .planner-preview-more {
+    margin: 0;
+    font-size: 10px;
+    color: var(--text-muted);
+}
+/* Outfit Preview Button */
+.outfit-select-preview-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+}
+
+.outfit-select-preview-link:hover {
+    background: #4D2530;
+    color: #FFFFFF;
+}
+/* ===================================
+
+   PAST DATE - CALENDAR RESTRICTION
+
+   =================================== */
+.planner-past-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 8px;
+    background: #F2F1F3;
+    border: 1px dashed #D6D1D5;
+    border-radius: 9px;
+    color: #8A858C;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+/* Calendar & Usage */
+.planner-worn-form {
+    margin: 0;
+    width: 100%;
+}
+
+.planner-worn-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 8px;
+    border: 0;
+    border-radius: 9px;
+    background: #64313E;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.planner-worn-btn:hover {
+    background: #4D2530;
+}
+
+.planner-worn-btn:focus-visible {
+    outline: 3px solid #C1DBE8;
+    outline-offset: 2px;
+}
+
+.planner-worn-status {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 8px;
+    border: 1px solid #B5D5C0;
+    border-radius: 9px;
+    background: #EAF6ED;
+    color: #276244;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+/* Current week status label */
+.planner-week-status {
+    display: inline-block;
+    margin-top: 6px;
+    color: #64313E;
+    font-size: 13px;
+    font-weight: 600;
+}
+/* =============================================================
+
+   SHARED NAVIGATION + BUTTONS (signed-in pages)
+
+   These rules are scoped so authentication forms remain unchanged.
+
+   ============================================================= */
+.site-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    z-index: 200;
+}
+
+.site-skip-link:focus {
+    left: 16px;
+    top: 8px;
+    background: #FFF;
+    color: #64313E;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+.site-navbar {
+    width: 100%;
+    position: relative;
+    z-index: 30;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E6E3E6;
+}
+
+.site-navbar-inner {
+    max-width: 1480px;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 10px 28px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    flex: 0 0 auto;
+    color: #2B2D42;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    background: #64313E;
+    color: #FFF;
+}
+
+.site-brand-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.site-primary-nav {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 4px;
+    align-items: center;
+    min-width: 0;
+}
+
+.site-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #666979;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+}
+
+.site-nav-link:hover {
+    background: #E8F3F8;
+    color: #64313E;
+}
+
+.site-nav-link.is-active {
+    background: #FBF2F5;
+    color: #64313E;
+    font-weight: 800;
+}
+
+.site-user-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.site-user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #64313E;
+    background: #E8F3F8;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.site-user-name {
+    display: block;
+    max-width: 120px;
+    color: #2B2D42;
+    font-size: 12px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.site-logout-form {
+    display: block;
+    margin: 0;
+}
+
+.site-logout-form .site-logout-btn {
+    width: auto;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    background: #2B2D42;
+    white-space: nowrap;
+}
+
+.site-logout-form .site-logout-btn:hover {
+    background: #64313E;
+}
+
+.site-navbar a:focus-visible,
+.ui-btn:focus-visible,
+a.back-link:focus-visible {
+    outline: 3px solid #C1DBE8;
+    outline-offset: 3px;
+}
+/* Back links are visual buttons rather than raw browser-default underlines. */
+a.back-link,
+.wardrobe-form-card a.back-link,
+.planner-header a.back-link,
+.outfit-create-header a.back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 38px;
+    gap: 8px;
+    padding: 8px 14px;
+    margin: 0 0 13px;
+    color: #64313E;
+    background: #FFFFFF;
+    border: 1px solid #E6E3E6;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+a.back-link:hover,
+.wardrobe-form-card a.back-link:hover,
+.planner-header a.back-link:hover,
+.outfit-create-header a.back-link:hover {
+    background: #E8F3F8;
+    border-color: #C1DBE8;
+    color: #64313E;
+}
+
+.ui-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    min-height: 42px;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #64313E;
+    text-decoration: none;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    cursor: pointer;
+}
+
+.ui-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.ui-btn-primary {
+    color: #FFFFFF;
+    background: #64313E;
+}
+
+.ui-btn-primary:hover {
+    color: #FFFFFF;
+    background: #4D2530;
+}
+
+.ui-btn-outline {
+    color: #64313E;
+    background: #FFFFFF;
+    border-color: #DDD0D6;
+}
+
+.ui-btn-outline:hover {
+    color: #64313E;
+    background: #E8F3F8;
+}
+/* The existing individual-page buttons keep their own functionality. */
+@media (max-width:1200px) {
+    .site-navbar-inner {
+        flex-wrap: wrap;
+        row-gap: 2px;
+        padding: 10px 24px;
+    }
+    .site-primary-nav {
+        order: 3;
+        flex: 0 0 100%;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        padding: 2px 0;
+    }
+    .site-user-controls {
+        margin-left: auto;
+    }
+}
+
+@media (max-width:580px) {
+    .site-navbar-inner {
+        padding: 10px 15px;
+        gap: 12px;
+    }
+    .site-brand {
+        font-size: 15px;
+        gap: 8px;
+    }
+    .site-brand-icon {
+        width: 33px;
+        height: 33px;
+    }
+    .site-user-name {
+        display: none;
+    }
+    .site-primary-nav {
+        gap: 2px;
+    }
+    .site-nav-link {
+        font-size: 12px;
+        padding: 9px 10px;
+    }
+    .site-logout-form .site-logout-btn {
+        padding: 8px 10px;
+    }
+}
+/* =============================================================
+
+   DASHBOARD — two-column layout based on original capstone wireframe
+
+   ============================================================= */
+.wtw-dashboard {
+    max-width: 1310px;
+    padding: 38px 26px 65px;
+    margin: 0 auto;
+}
+
+.wtw-dashboard-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.wtw-dashboard-intro h1 {
+    color: #17171C;
+    font-size: clamp(24px,3vw,33px);
+    letter-spacing: -.04em;
+    line-height: 1.3;
+    margin: 5px 0 7px;
+}
+
+.wtw-dashboard-intro p:not(.wtw-eyebrow) {
+    color: #73717A;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.wtw-eyebrow {
+    color: #64313E;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: .06em;
+    margin: 0;
+}
+
+.wtw-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(275px,.82fr) minmax(0,1.18fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.wtw-dashboard-left,
+.wtw-dashboard-right {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.wtw-dash-panel {
+    background: #FFFFFF;
+    border: 1px solid #E2E5EB;
+    border-radius: 17px;
+    box-shadow: 0 2px 0 rgba(43,45,66,.02);
+}
+
+.wtw-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.wtw-panel-heading h2 {
+    color: #20202A;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.wtw-small-badge {
+    display: inline-flex;
+    border-radius: 20px;
+    padding: 6px 11px;
+    color: #64313E;
+    background: #F8EBEF;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.wtw-small-link {
+    color: #64313E;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.wtw-small-link:hover {
+    text-decoration: underline;
+}
+
+.wtw-weather-panel {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 23px;
+    background: linear-gradient(118deg,#FFFFFF,#F1F8FB);
+    min-height: 147px;
+}
+
+.wtw-weather-mark {
+    width: 66px;
+    height: 66px;
+    flex: 0 0 66px;
+    background: #E8F3F8;
+    border: 1px solid #D6E8F2;
+    color: #D69A24;
+    font-size: 36px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wtw-weather-temperature {
+    font-size: 34px;
+    font-weight: 800;
+    color: #232432;
+    margin: 1px 0;
+    line-height: 1.2;
+}
+
+.wtw-weather-temperature span {
+    font-size: 18px;
+    color: #73717A;
+    font-weight: 600;
+}
+
+.wtw-weather-unavailable {
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+.wtw-weather-place {
+    color: #2B2D42;
+    font-size: 13px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.wtw-weather-place span {
+    color: #73717A;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.wtw-muted {
+    color: #73717A;
+    font-size: 12px;
+    margin: 4px 0 9px;
+}
+
+.wtw-weather-details {
+    min-width: 0;
+}
+
+.wtw-weather-details .wtw-small-link {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+.wtw-calendar-panel {
+    padding: 23px;
+}
+
+.wtw-calendar-box {
+    background: #FAFBFC;
+    border: 1px solid #E5E8EC;
+    border-radius: 13px;
+    padding: 15px 14px 18px;
+}
+
+.wtw-calendar-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.wtw-calendar-controls strong {
+    color: #2B2D42;
+    font-size: 14px;
+}
+
+.wtw-calendar-nav {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: #64313E;
+    font-size: 25px;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.wtw-calendar-nav:hover {
+    background: #E8F3F8;
+}
+
+.wtw-calendar-weekdays,
+.wtw-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7,minmax(0,1fr));
+    gap: 5px;
+    text-align: center;
+}
+
+.wtw-calendar-weekdays {
+    margin-bottom: 7px;
+}
+
+.wtw-calendar-weekdays span {
+    font-size: 11px;
+    font-weight: 800;
+    color: #9698A1;
+}
+
+.wtw-calendar-day,
+.wtw-calendar-blank {
+    aspect-ratio: 1/1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #2B2D42;
+    font-size: 12px;
+    font-weight: 600;
+    position: relative;
+}
+
+.wtw-calendar-day:hover {
+    background: #E8F3F8;
+    color: #64313E;
+}
+/* Planned Outfit — Light Blue Border */
+.wtw-calendar-day.has-plan {
+    background: transparent;
+    color: #2B2D42;
+    border: 2px solid #C1DBE8;
+    box-sizing: border-box;
+}
+
+.wtw-calendar-day.has-plan:hover {
+    background: #E8F3F8;
+    color: #64313E;
+}
+/* Today — Burgundy Background */
+.wtw-calendar-day.is-today {
+    background: #64313E;
+    color: #FFFFFF;
+    border: 2px solid #64313E;
+    outline: none;
+}
+
+.wtw-calendar-day.is-today:hover {
+    background: #4D2530;
+    color: #FFFFFF;
+    border-color: #4D2530;
+}
+/* If Today Also Has a Planned Outfit */
+.wtw-calendar-day.has-plan.is-today {
+    background: #64313E;
+    color: #FFFFFF;
+    border-color: #C1DBE8;
+}
+/* Birthday Indicator in Dashboard Calendar */
+.wtw-calendar-day.is-birthday::after {
+    content: "🎂";
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    font-size: 10px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.wtw-calendar-day.is-birthday {
+    box-shadow: inset 0 0 0 1px #E8C5D0;
+}
+
+.wtw-calendar-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 15px;
+}
+
+.wtw-calendar-foot > span {
+    color: #73717A;
+    font-size: 11px;
+}
+/* Planned Outfit Legend */
+.wtw-calendar-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 5px;
+    background: transparent;
+    border: 2px solid #C1DBE8;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.wtw-outfit-title-row {
+    padding-top: 0;
+}
+
+.wtw-outfit-panel {
+    padding: 22px;
+    min-height: 340px;
+}
+
+.wtw-outfit-summary {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.wtw-outfit-summary h3 {
+    margin: 0 0 5px;
+    color: #2B2D42;
+    font-size: 16px;
+}
+
+.wtw-outfit-summary p {
+    margin: 0;
+    color: #73717A;
+    font-size: 12px;
+}
+
+.wtw-outfit-items {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+}
+
+.wtw-clothing-tile {
+    background: #FAFBFC;
+    border: 1px solid #E4E6EB;
+    border-radius: 12px;
+    padding: 12px;
+    min-width: 0;
+}
+
+.wtw-clothing-photo {
+    position: relative;
+    height: 145px;
+    background: #F3F4F6;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #73717A;
+    font-size: 12px;
+}
+
+.wtw-clothing-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.wtw-category-chip {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    background: rgba(255,255,255,.96);
+    border-radius: 30px;
+    color: #64313E;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.wtw-clothing-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 10px;
+}
+
+.wtw-clothing-meta strong {
+    color: #2B2D42;
+    font-size: 12px;
+}
+
+.wtw-clothing-meta span {
+    color: #73717A;
+    font-size: 11px;
+}
+
+.wtw-record-today {
+    margin-top: 18px;
+}
+
+.wtw-dash-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    padding: 45px 20px;
+    gap: 12px;
+}
+
+.wtw-dash-empty-icon {
+    display: flex;
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    align-items: center;
+    justify-content: center;
+    background: #E8F3F8;
+    color: #64313E;
+    font-size: 27px;
+}
+
+.wtw-dash-empty h3 {
+    margin: 0;
+    color: #2B2D42;
+    font-size: 18px;
+}
+
+.wtw-dash-empty p {
+    margin: 0 0 7px;
+    max-width: 390px;
+    color: #73717A;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.wtw-recent-section {
+    margin-top: 0;
+}
+
+.wtw-recent-panel {
+    padding: 20px;
+}
+
+.wtw-recent-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+}
+
+.wtw-recent-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 8px;
+    background: #FAFBFC;
+    border: 1px solid #E6E3E6;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: border-color .2s;
+}
+
+.wtw-recent-item:hover {
+    border-color: #64313E;
+}
+
+.wtw-recent-item .wtw-clothing-photo {
+    height: 118px;
+}
+
+.wtw-recent-item strong {
+    color: #2B2D42;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.wtw-recent-item small {
+    color: #73717A;
+    font-size: 11px;
+}
+
+.wtw-recent-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #E6E3E6;
+}
+
+.wtw-recent-bottom > span {
+    color: #73717A;
+    font-size: 11px;
+}
+
+.wtw-dash-empty-small {
+    padding: 15px 8px;
+}
+
+.wtw-dashboard-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+    margin-top: 24px;
+}
+
+.wtw-shortcut {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 17px 20px;
+    color: #64313E;
+    background: #FFFFFF;
+    border: 1px solid #E6E3E6;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.wtw-shortcut:hover {
+    border-color: #C1DBE8;
+    background: #F5FAFD;
+}
+
+.wtw-shortcut small {
+    font-size: 11px;
+    font-weight: 500;
+    color: #73717A;
+    margin-left: auto;
+}
+
+.wtw-dashboard-alert {
+    padding: 12px 15px;
+    background: #FFF0F0;
+    color: #9F2525;
+    border-radius: 9px;
+}
+
+.wtw-footer {
+    padding: 20px;
+    border-top: 1px solid #E6E3E6;
+    background: #FFFFFF;
+    color: #73717A;
+    text-align: center;
+    font-size: 11px;
+}
+
+@media (max-width:880px) {
+    .wtw-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .wtw-dashboard-left {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 16px;
+    }
+    .wtw-calendar-panel {
+        min-width: 0;
+    }
+}
+
+@media (max-width:640px) {
+    .wtw-dashboard {
+        padding: 25px 15px 48px;
+    }
+    .wtw-dashboard-intro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .wtw-dashboard-left {
+        display: flex;
+        flex-direction: column;
+    }
+    .wtw-dashboard-shortcuts {
+        grid-template-columns: 1fr;
+    }
+    .wtw-outfit-items {
+        gap: 9px;
+    }
+    .wtw-clothing-photo {
+        height: 135px;
+    }
+}
+
+@media (max-width:410px) {
+    .wtw-outfit-items {
+        grid-template-columns: 1fr;
+    }
+    .wtw-recent-grid {
+        gap: 6px;
+    }
+    .wtw-recent-item .wtw-clothing-photo {
+        height: 95px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .site-nav-link,
+    .wtw-recent-item {
+        transition: none;
+    }
+}
+/* Compact action links in Dashboard headings are also visible buttons. */
+.wtw-panel-heading a.wtw-small-link,
+.wtw-calendar-foot a.wtw-small-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 35px;
+    padding: 7px 11px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    border: 1px solid #E6E3E6;
+    text-decoration: none;
+}
+
+.wtw-panel-heading a.wtw-small-link:hover,
+.wtw-calendar-foot a.wtw-small-link:hover {
+    background: #E8F3F8;
+    border-color: #C1DBE8;
+}
+/* On phones, show every navigation destination rather than hiding the last tabs
+
+   offscreen in a horizontal scroller. */
+@media (max-width:640px) {
+    .site-primary-nav {
+        flex-wrap: wrap;
+        overflow: visible;
+        justify-content: flex-start;
+        row-gap: 3px;
+    }
+    .site-nav-link {
+        font-size: 11.5px;
+        padding: 7px 9px;
+    }
+}
+/* =========================
+   Mobile Side Navigation
+   ========================= */
+.site-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #D9DDE3;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #64313E;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.site-menu-toggle:hover {
+    background: #F8FAFC;
+    border-color: #C1DBE8;
+}
+
+.site-menu-toggle:focus-visible {
+    outline: 3px solid #C1DBE8;
+    outline-offset: 2px;
+}
+
+.site-side-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 45, 66, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 998;
+}
+
+.site-side-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(280px, 82vw);
+    height: 100vh;
+    background: #FFFFFF;
+    box-shadow: -8px 0 24px rgba(43, 45, 66, 0.15);
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 18px;
+}
+
+.site-side-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    color: #2B2D42;
+}
+
+.site-side-menu-close {
+    border: none;
+    background: transparent;
+    color: #64313E;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.site-side-menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.site-side-menu-link {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #2B2D42;
+    background: #F8FAFC;
+    font-weight: 500;
+}
+
+.site-side-menu-link:hover {
+    background: #EEF5F8;
+    color: #64313E;
+}
+
+.site-side-menu-link.is-active {
+    background: #F7EEF1;
+    color: #64313E;
+    font-weight: 700;
+}
+
+body.site-menu-open {
+    overflow: hidden;
+}
+
+body.site-menu-open .site-side-menu-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.site-menu-open .site-side-menu {
+    transform: translateX(0);
+}
+
+@media (max-width: 640px) {
+    .site-primary-nav {
+        display: none;
+    }
+    .site-menu-toggle {
+        display: inline-flex;
+    }
+    .site-user-controls {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .site-navbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
 }

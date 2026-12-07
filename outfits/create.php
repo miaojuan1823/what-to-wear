@@ -231,8 +231,9 @@ $created = isset($_GET['created']);
 </head>
 
 <body>
+<?php $siteNavActive = 'outfits'; require __DIR__ . '/../includes/site_nav.php'; ?>
 
-<div class="outfit-create-container">
+<div class="outfit-create-container" id="main-content">
 
     <div class="outfit-create-header">
 

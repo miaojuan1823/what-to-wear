@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../includes/session.php';
 requireLogin();
@@ -18,6 +17,38 @@ function e($value) {
         ENT_QUOTES,
         'UTF-8'
     );
+}
+
+// Selection mode: opened from a specific calendar day.
+// Validate the date before allowing the user to choose an outfit.
+$select_date = null;
+$selected_day = null;
+
+if (array_key_exists('select_date', $_GET)) {
+    $raw_date = $_GET['select_date'];
+    $timezone = new DateTimeZone('Asia/Kuala_Lumpur');
+
+    if (!is_string($raw_date)) {
+        http_response_code(400);
+        exit('Invalid calendar date.');
+    }
+
+    $selected_day = DateTimeImmutable::createFromFormat(
+        '!Y-m-d', $raw_date, $timezone
+    );
+
+    if (!$selected_day ||
+        $selected_day->format('Y-m-d') !== $raw_date) {
+        http_response_code(400);
+        exit('Invalid calendar date.');
+    }
+
+    $select_date = $raw_date;
+
+    // Reuse the token already checked by calendar/index.php.
+    if (empty($_SESSION['calendar_csrf_token'])) {
+        $_SESSION['calendar_csrf_token'] = bin2hex(random_bytes(32));
+    }
 }
 
 // 1. Retrieve saved outfits for this user
@@ -85,16 +116,19 @@ $created = isset($_GET['created']);
 </head>
 
 <body>
+<?php $siteNavActive = 'outfits'; require __DIR__ . '/../includes/site_nav.php'; ?>
 
-<div class="my-outfits-container">
+<div class="my-outfits-container" id="main-content">
 
     <!-- Page Header -->
     <div class="my-outfits-header">
 
         <div>
-            <h1>My Outfits</h1>
+            <h1><?= $select_date !== null ? 'Choose an Outfit' : 'My Outfits' ?></h1>
             <p>
-                Explore your saved outfit combinations.
+                <?= $select_date !== null
+                    ? 'Review the clothing combinations before choosing.'
+                    : 'Explore your saved outfit combinations.' ?>
             </p>
         </div>
 
@@ -104,6 +138,18 @@ $created = isset($_GET['created']);
         </a>
 
     </div>
+
+    <?php if ($select_date !== null): ?>
+        <div class="outfit-selection-banner">
+            <div>
+                <strong>Choosing an outfit for</strong>
+                <p><?= e($selected_day->format('l, j F Y')) ?></p>
+            </div>
+            <a href="../calendar/index.php?week=<?= e($select_date) ?>">
+                ← Cancel and return to calendar
+            </a>
+        </div>
+    <?php endif; ?>
 
     <!-- Success Message -->
     <?php if ($created): ?>
@@ -254,7 +300,51 @@ $created = isset($_GET['created']);
                         <?php endif; ?>
 
                     </div>
-                    
+
+                    <?php if ($select_date !== null): ?>
+                        <div class="outfit-select-area">
+                            <?php if ($item_count > 0): ?>
+                                <form
+                                    method="POST"
+                                    action="../calendar/index.php?week=<?= e($select_date) ?>"
+                                    class="outfit-select-form"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="<?= e($_SESSION['calendar_csrf_token']) ?>"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="plan_date"
+                                        value="<?= e($select_date) ?>"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="outfit_id"
+                                        value="<?= $outfit_id ?>"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        name="action"
+                                        value="save"
+                                        class="select-outfit-btn"
+                                    >
+                                        Select Outfit
+                                    </button>
+                                </form>
+
+
+                            <?php else: ?>
+                                <p class="outfit-select-unavailable">
+                                    Add clothing to this outfit before selecting it.
+                                </p>
+                            <?php endif; ?>
+                        </div>
+                    <?php else: ?>
                     <div class="outfit-card-actions">
 
                         <a
@@ -288,7 +378,7 @@ $created = isset($_GET['created']);
                         </form>
 
                     </div>
-
+                    <?php endif; ?>
 
                 </article>
 
@@ -298,9 +388,15 @@ $created = isset($_GET['created']);
 
     <?php endif; ?>
 
-    <a href="../dashboard.php" class="back-link">
-        ← Back to Dashboard
-    </a>
+    <?php if ($select_date !== null): ?>
+        <a href="../calendar/index.php?week=<?= e($select_date) ?>" class="back-link">
+            ← Back to Outfit Planner
+        </a>
+    <?php else: ?>
+        <a href="../dashboard.php" class="back-link">
+            ← Back to Dashboard
+        </a>
+    <?php endif; ?>
 
 </div>
 
